@@ -16,8 +16,16 @@ export function FarmSection() {
                 className="absolute inset-0 h-full w-full"
               />
             </div>
-            <figcaption className="text-sm leading-relaxed text-muted-foreground">
-              Green Square: a shared urban greenhouse community — the project deck.
+            <figcaption className="flex flex-col gap-1 text-sm leading-relaxed text-muted-foreground">
+              <span>Green Square: a shared urban greenhouse community — the project deck.</span>
+              <a
+                href="https://gamma.app/docs/9pg6n7au5mqk2t8"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                Open the full deck<span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </figcaption>
           </figure>
           <div className="flex flex-col gap-8">
