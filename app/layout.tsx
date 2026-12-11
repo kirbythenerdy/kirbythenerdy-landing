@@ -17,9 +17,9 @@ const newsreader = Newsreader({
 })
 
 export const metadata: Metadata = {
-  title: `${site.name} — Writer, Health Informatics, Notary`,
+  title: `${site.name} — Writer, Public Health, Notary`,
   description:
-    'Memoir in vignettes, a Substack postscript, healthcare informatics, customer success in healthcare SaaS, notary signings, urban farming, and bioethics writing.',
+    'Memoir in vignettes, a Substack postscript, public health graduate study, customer success in healthcare SaaS, notary signings, urban farming, and bioethics writing.',
   generator: 'v0.app',
   icons: {
     icon: [
