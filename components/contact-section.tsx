@@ -14,7 +14,7 @@ export function ContactSection() {
     <section id="contact" aria-labelledby="contact-title" className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1.3fr_1fr] md:py-28">
         <div className="flex flex-col gap-6">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">Contact</p>
+          <p className="text-sm font-medium uppercase tracking-[0.2em] opacity-80">Contact</p>
           <h2 id="contact-title" className="font-serif text-4xl leading-tight text-balance md:text-6xl">
             Whatever brought you here, <em>let&apos;s talk.</em>
           </h2>

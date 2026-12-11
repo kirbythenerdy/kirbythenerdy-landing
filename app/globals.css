@@ -61,6 +61,12 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  @media (min-width: 40rem) {
+    html {
+      scroll-padding-top: 4rem;
+    }
   }
   body {
     @apply bg-background text-foreground font-sans;
