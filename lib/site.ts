@@ -6,35 +6,87 @@ export const site = {
   substackUrl: 'https://substack.com/@kirbyljordan',
   linkedinUrl: 'https://www.linkedin.com/in/kirbythenerdy',
   linkedinHandle: 'kirbythenerdy',
+  githubUrl: 'https://github.com/kirbythenerdy',
+  githubHandle: 'kirbythenerdy',
   autonomeFigmaUrl: 'https://www.figma.com/design/INTal9IlqrFRTtohOWKkOR',
 }
 
-export type Audience = 'recruiter' | 'admissions' | 'reader'
+export type Audience = 'saas' | 'success' | 'health' | 'admissions' | 'reader'
+
+export const recruiterAudiences: Audience[] = ['saas', 'success', 'health']
 
 export const audiences: { id: Audience; label: string; prompt: string }[] = [
-  { id: 'recruiter', label: 'HR & Recruiting', prompt: 'I’m hiring or recruiting' },
+  { id: 'saas', label: 'SaaS implementation', prompt: 'I’m hiring for SaaS implementation' },
+  { id: 'success', label: 'Customer success', prompt: 'I’m hiring for customer success' },
+  { id: 'health', label: 'Healthcare CS & implementation', prompt: 'I’m hiring for healthcare CS or implementation' },
   { id: 'admissions', label: 'Admissions', prompt: 'I’m on an admissions team' },
   { id: 'reader', label: 'Just reading', prompt: 'I’m here for the writing' },
 ]
 
-export const about: Record<
-  Audience,
-  { eyebrow: string; title: string; paragraphs: string[]; highlights: { label: string; detail: string }[]; cta: { label: string; href: string } }
-> = {
-  recruiter: {
-    eyebrow: 'About me — for recruiters',
+/** Old ?for= links and saved choices from before the recruiter view was split. */
+export const audienceAliases: Record<string, Audience> = { recruiter: 'health' }
+
+type AboutContent = {
+  eyebrow: string
+  title: string
+  paragraphs: string[]
+  highlights: { label: string; detail: string }[]
+  cta: { label: string; href: string }
+  /** Path to a PDF in /public/resumes. Leave null until the file is uploaded so no broken link shows. */
+  resume: string | null
+}
+
+const education = { label: 'Education', detail: 'B.A. in English (Writing), Northwestern University, June 2026' }
+
+export const about: Record<Audience, AboutContent> = {
+  saas: {
+    eyebrow: 'About me — for SaaS implementation',
+    title: 'I translate how a tool works into how a customer will actually use it.',
+    paragraphs: [
+      'Implementation lives or dies on clear explanation. As a self-employed digital marketer, I managed Google Ads and Meta campaigns for my clients, read the performance data, and explained what it meant in plain language matched to each client’s technical comfort.',
+      'At SeatGeek, I worked remotely in a fast-paced digital environment, troubleshooting account questions and walking customers through the platform. I also design product flows myself: I built AutonoMe, a clickable app prototype in Figma. I’m seeking a remote SaaS implementation or onboarding role.',
+    ],
+    highlights: [
+      { label: 'Client platforms', detail: 'Google Ads & Meta campaigns, managed for clients' },
+      { label: 'Remote, digital-first', detail: 'Customer Service / Sales Representative, SeatGeek' },
+      { label: 'Product thinking', detail: 'AutonoMe, an app prototype designed in Figma' },
+      education,
+    ],
+    cta: { label: 'Connect on LinkedIn', href: site.linkedinUrl },
+    resume: null,
+  },
+  success: {
+    eyebrow: 'About me — for customer success',
     title: 'I listen for the real need, then explain the way forward clearly.',
     paragraphs: [
       'I’m a customer-focused professional with experience across remote customer support, digital marketing, sales, and hospitality. At SeatGeek, I supported customers in a fast-paced digital environment, handling account questions, de-escalation, and service recovery with professionalism and empathy.',
-      'As a self-employed digital marketer, I managed Google Ads and Meta campaigns for my clients. I used performance data to make recommendations and explained results in plain language matched to each client’s technical comfort. I’m now seeking a remote Customer Success role in healthcare SaaS, where I can combine that client work with my interest in public health.',
+      'As a self-employed digital marketer, I kept long-term client relationships healthy by using performance data to make recommendations and reporting results honestly. I’m seeking a remote Customer Success role where retention comes from customers genuinely getting value.',
     ],
     highlights: [
       { label: 'Remote support & sales', detail: 'Customer Service / Sales Representative, SeatGeek' },
       { label: 'Client relationships', detail: 'Digital Marketing Entrepreneur: Google Ads & Meta campaigns' },
       { label: 'Service recovery', detail: 'Hospitality and tourism roles in fast-paced settings' },
-      { label: 'Education', detail: 'B.A. in English (Writing), Northwestern University, June 2026' },
+      education,
     ],
     cta: { label: 'Connect on LinkedIn', href: site.linkedinUrl },
+    resume: null,
+  },
+  health: {
+    eyebrow: 'About me — for healthcare CS & implementation',
+    title: 'Healthcare software works when patients and clinicians trust it.',
+    paragraphs: [
+      'I bring customer success and client experience to healthcare. At SeatGeek, I handled account questions, de-escalation, and service recovery remotely; as a digital marketer, I managed Google Ads and Meta campaigns for clients and explained results in plain language.',
+      'Healthcare is where I want that work to count. I’m applying to online Master of Public Health programs focused on neurology patients and long-term care, and I designed AutonoMe, a Figma prototype where patients log flare-ups and physicians follow along toward a shared goal. I write about informed consent and patient data privacy, too. I’m seeking a remote customer success or implementation role in healthcare SaaS.',
+    ],
+    highlights: [
+      { label: 'Customer success', detail: 'Customer Service / Sales Representative, SeatGeek' },
+      { label: 'Healthcare product', detail: 'AutonoMe, a patient–physician flare-up tracker (Figma)' },
+      { label: 'Public health', detail: 'Applying to online MPH programs: neurology & long-term care' },
+      { label: 'Patient data', detail: 'Writing on informed consent and privacy' },
+      education,
+    ],
+    cta: { label: 'Connect on LinkedIn', href: site.linkedinUrl },
+    resume: null,
   },
   admissions: {
     eyebrow: 'About me — for admissions',
@@ -54,6 +106,7 @@ export const about: Record<
       { label: 'Public writing', detail: `${site.substackName} on Substack` },
     ],
     cta: { label: 'Read the writing', href: '#writing' },
+    resume: null,
   },
   reader: {
     eyebrow: 'About me',
@@ -69,6 +122,7 @@ export const about: Record<
       { label: 'Community', detail: 'An urban farming project' },
     ],
     cta: { label: 'Subscribe on Substack', href: site.substackUrl },
+    resume: null,
   },
 }
 

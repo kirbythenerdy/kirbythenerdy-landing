@@ -2,27 +2,32 @@
 
 import { useEffect, useState } from 'react'
 import { Dialog } from '@base-ui/react/dialog'
-import { ArrowUpRight } from 'lucide-react'
-import { about, audiences, site, type Audience } from '@/lib/site'
+import { ArrowUpRight, FileDown } from 'lucide-react'
+import { about, audienceAliases, audiences, recruiterAudiences, site, type Audience } from '@/lib/site'
 
 const STORAGE_KEY = 'kj-audience'
 
-function isAudience(value: string | null): value is Audience {
-  return audiences.some((a) => a.id === value)
+function toAudience(value: string | null): Audience | null {
+  if (!value) return null
+  if (audiences.some((a) => a.id === value)) return value as Audience
+  return audienceAliases[value] ?? null
 }
+
+const hiringOptions = audiences.filter((a) => recruiterAudiences.includes(a.id))
+const otherOptions = audiences.filter((a) => !recruiterAudiences.includes(a.id))
 
 export function AboutSection() {
   const [audience, setAudience] = useState<Audience>('reader')
   const [promptOpen, setPromptOpen] = useState(false)
 
   useEffect(() => {
-    const fromUrl = new URLSearchParams(window.location.search).get('for')
-    if (isAudience(fromUrl)) {
+    const fromUrl = toAudience(new URLSearchParams(window.location.search).get('for'))
+    if (fromUrl) {
       setAudience(fromUrl)
       return
     }
-    const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (isAudience(saved)) {
+    const saved = toAudience(window.localStorage.getItem(STORAGE_KEY))
+    if (saved) {
       setAudience(saved)
     } else {
       setPromptOpen(true)
@@ -88,14 +93,30 @@ export function AboutSection() {
                 {p}
               </p>
             ))}
-            <a
-              href={content.cta.href}
-              {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="inline-flex w-fit items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              {content.cta.label}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap gap-3">
+              {content.resume && (
+                <a
+                  href={content.resume}
+                  download
+                  className="inline-flex w-fit items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  <FileDown className="size-4" aria-hidden="true" />
+                  Download résumé
+                </a>
+              )}
+              <a
+                href={content.cta.href}
+                {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className={
+                  content.resume
+                    ? 'inline-flex w-fit items-center gap-2 rounded-md border px-4 py-2.5 transition-colors hover:bg-secondary'
+                    : 'inline-flex w-fit items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-primary-foreground transition-opacity hover:opacity-90'
+                }
+              >
+                {content.cta.label}
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <dl className="flex flex-col border-t">
@@ -130,19 +151,27 @@ export function AboutSection() {
                 I&apos;ll tailor the About section for you. You can switch anytime.
               </Dialog.Description>
             </div>
-            <div className="flex flex-col gap-2">
-              {audiences.map((a) => (
-                <button
-                  key={a.id}
-                  type="button"
-                  onClick={() => choose(a.id, true)}
-                  className="flex items-center justify-between rounded-md border px-4 py-3 text-left transition-colors hover:border-primary hover:bg-secondary"
-                >
-                  <span className="font-medium">{a.prompt}</span>
-                  <ArrowUpRight className="size-4 text-accent" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
+            {[
+              { heading: 'Recruiting', options: hiringOptions },
+              { heading: 'Something else', options: otherOptions },
+            ].map((group) => (
+              <div key={group.heading} role="group" aria-label={group.heading} className="flex flex-col gap-2">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                  {group.heading}
+                </p>
+                {group.options.map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    onClick={() => choose(a.id, true)}
+                    className="flex items-center justify-between gap-3 rounded-md border px-4 py-3 text-left transition-colors hover:border-primary hover:bg-secondary"
+                  >
+                    <span className="font-medium">{a.prompt}</span>
+                    <ArrowUpRight className="size-4 shrink-0 text-accent" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            ))}
             <Dialog.Close className="w-fit text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
               Skip for now
             </Dialog.Close>

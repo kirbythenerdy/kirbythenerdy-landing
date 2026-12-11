@@ -3,7 +3,7 @@ import { site } from '@/lib/site'
 
 const reasons = [
   'Admissions & academic conversations',
-  'Healthcare SaaS hiring',
+  'SaaS, customer success & implementation hiring',
   'Notary signing requests',
   'Substack, essays & bioethics collaborations',
   'Volunteering at the farm',
@@ -42,6 +42,15 @@ export function ContactSection() {
               LinkedIn
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
+            <a
+              href={site.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/30 px-5 py-3 text-sm font-medium transition-colors hover:bg-primary-foreground/10"
+            >
+              GitHub
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
         <div className="flex flex-col gap-3">
@@ -61,9 +70,14 @@ export function ContactSection() {
             {'© '}
             {new Date().getFullYear()} {site.name}
           </p>
-          <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-            linkedin.com/in/{site.linkedinHandle}
-          </a>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              linkedin.com/in/{site.linkedinHandle}
+            </a>
+            <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              github.com/{site.githubHandle}
+            </a>
+          </div>
         </div>
       </footer>
     </section>
