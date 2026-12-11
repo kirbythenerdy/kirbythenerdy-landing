@@ -141,6 +141,32 @@ export function AboutSection() {
             </dl>
           </div>
         </div>
+
+        {audience === 'reader' && (
+          <figure className="mt-16 flex flex-col gap-4">
+            <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
+              <Image
+                src="/images/family.jpg"
+                alt="Kirby and her husband seated in white sweaters with their three daughters, all dressed in denim: a toddler on his lap, a smiling girl standing in front, and an infant on Kirby's lap"
+                width={1439}
+                height={1346}
+                sizes="(min-width: 768px) 640px, 100vw"
+                className="aspect-[4/3] w-full rounded-lg border object-cover object-top"
+              />
+              <Image
+                src="/images/kirby-and-husband.jpg"
+                alt="Kirby and her husband smiling close together in a selfie at an evening event"
+                width={1080}
+                height={1080}
+                sizes="(min-width: 768px) 440px, 100vw"
+                className="aspect-[4/3] w-full rounded-lg border object-cover md:aspect-auto md:h-full"
+              />
+            </div>
+            <figcaption className="text-sm text-muted-foreground">
+              The people in the vignettes.
+            </figcaption>
+          </figure>
+        )}
       </div>
 
       <Dialog.Root
