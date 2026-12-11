@@ -66,9 +66,13 @@ export function ContactSection() {
       </div>
       <footer className="border-t border-primary-foreground/20">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-5 py-6 text-sm opacity-80 sm:flex-row">
-          <p>
-            {'© '}
-            {new Date().getFullYear()} {site.name}
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span>
+              {'© '}
+              {new Date().getFullYear()} {site.name}
+            </span>
+            <span aria-hidden="true">{'·'}</span>
+            <cite className="font-serif italic">Luke 1:45</cite>
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
