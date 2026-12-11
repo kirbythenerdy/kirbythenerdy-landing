@@ -53,7 +53,7 @@ export function AboutSection() {
             aria-label="Show this section for"
             className="inline-flex w-fit flex-wrap gap-1 rounded-lg border bg-card p-1"
           >
-            {audiences.map((a) => {
+            {audiences.map((a, index) => {
               const active = a.id === audience
               return (
                 <button
@@ -61,7 +61,22 @@ export function AboutSection() {
                   type="button"
                   role="radio"
                   aria-checked={active}
+                  tabIndex={active ? 0 : -1}
                   onClick={() => choose(a.id)}
+                  onKeyDown={(event) => {
+                    const step =
+                      event.key === 'ArrowRight' || event.key === 'ArrowDown'
+                        ? 1
+                        : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+                          ? -1
+                          : 0
+                    if (!step) return
+                    event.preventDefault()
+                    const next = audiences[(index + step + audiences.length) % audiences.length]
+                    choose(next.id)
+                    const siblings = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]')
+                    siblings?.[audiences.indexOf(next)]?.focus()
+                  }}
                   className={
                     active
                       ? 'rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground'
