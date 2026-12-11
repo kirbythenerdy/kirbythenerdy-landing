@@ -143,7 +143,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        {audience === 'reader' && <FamilyCarousel />}
+        {(audience === 'reader' || audience === 'admissions') && <FamilyCarousel />}
       </div>
 
       <Dialog.Root
