@@ -115,10 +115,10 @@ export const about: Record<Audience, AboutContent> = {
   },
   reader: {
     eyebrow: 'About me',
-    title: 'One person, many threads, one question.',
+    title: 'One person, many threads, one belief.',
     paragraphs: [
       'I’m Kirby — a writer, a soon-to-be notary, a public health grad school applicant, and a neighbor with dirt under my fingernails from the community garden.',
-      'Everything here circles one question: what does it mean to witness someone well? I explore it in memoir, in health data, at the signing table, and in the soil.',
+      'Everything here circles one belief: everyone deserves the information and the voice to pursue their ideal life. I explore it in memoir, in public health, at the signing table, and in the soil.',
     ],
     highlights: [
       { label: 'Writing', detail: 'A memoir in vignettes and its Substack postscript' },

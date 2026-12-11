@@ -1,5 +1,5 @@
 const ringText =
-  'MEMOIR · POSTSCRIPT · INFORMATICS · CUSTOMER SUCCESS · NOTARY · URBAN FARM · BIOETHICS · '
+  'MEMOIR · POSTSCRIPT · PUBLIC HEALTH · CUSTOMER SUCCESS · NOTARY · URBAN FARM · BIOETHICS · '
 
 export function Seal({ className = '' }: { className?: string }) {
   return (
@@ -29,9 +29,9 @@ export function Seal({ className = '' }: { className?: string }) {
         <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" strokeWidth="1.5" />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="font-serif text-4xl italic leading-none text-primary md:text-5xl">witness</span>
+        <span className="font-serif text-4xl italic leading-none text-primary md:text-5xl">voice</span>
         <span className="mt-2 text-[10px] font-medium uppercase tracking-[0.3em] text-muted-foreground">
-          & record
+          & care
         </span>
       </div>
     </div>

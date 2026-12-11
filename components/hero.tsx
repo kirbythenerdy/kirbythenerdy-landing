@@ -11,12 +11,14 @@ export function Hero() {
             One person, many threads
           </p>
           <h1 className="font-serif text-5xl leading-[1.05] tracking-tight text-balance md:text-7xl">
-            I keep the record of how people are <em className="text-primary">cared for</em>.
+            I help people find their <em className="text-primary">voice</em> in how they&apos;re
+            cared for.
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-            In memoir, in health data, in client relationships, at a signing table, and in a city
-            garden bed. This page gathers every project I&apos;m tending right now — and the
-            single question that ties them together: what does it mean to witness someone well?
+            In memoir, in public health, in client relationships, at a signing table, and in a city
+            garden bed. This page gathers every project I&apos;m tending right now, and the belief
+            that ties them together: everyone deserves the information and the voice to pursue
+            their ideal life.
           </p>
         </div>
         <Seal className="mx-auto w-64 md:w-80" />
