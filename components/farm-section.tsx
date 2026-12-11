@@ -19,7 +19,7 @@ export function FarmSection() {
             <figcaption className="flex flex-col gap-1 text-sm leading-relaxed text-muted-foreground">
               <span>Green Square: a shared urban greenhouse community — the project deck.</span>
               <a
-                href="https://gamma.app/docs/9pg6n7au5mqk2t8"
+                href="https://gamma.app/docs/Green-Square-A-shared-urban-greenhouse-community-9pg6n7au5mqk2t8"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-primary underline underline-offset-4"
