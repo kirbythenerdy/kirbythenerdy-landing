@@ -17,8 +17,8 @@ export function WritingSection() {
         <SectionHeading
           id="writing-title"
           eyebrow="Writing"
-          title="A memoir, its postscript, and the questions after."
-          intro="The writing comes first because everything else grew out of it."
+          title="Writing toward a fully voiced life."
+          intro="The writing comes first because it's where I learned to speak up for myself, and everything else grew out of that."
         />
 
         <div className="mt-14 grid gap-10 md:grid-cols-2">
@@ -34,9 +34,10 @@ export function WritingSection() {
             </div>
             <h3 className="font-serif text-3xl">The memoir, in vignettes</h3>
             <p className="leading-relaxed text-muted-foreground">
-              Not one long story but a sequence of small, exact scenes — waiting rooms, kitchen
-              tables, signatures, seasons. Each vignette stands alone; read together, they
-              become a life. The manuscript is in progress.
+              Small, exact scenes from waiting rooms, kitchen tables, and exam rooms, each one
+              about a moment I spoke up or wished I had. Read together, they trace what it
+              takes to live fully voiced: knowing what you need, saying it out loud, and being
+              heard. The manuscript is in progress.
             </p>
           </article>
 
@@ -50,9 +51,9 @@ export function WritingSection() {
                 <span className="text-lg opacity-80">the postscript</span>
               </h3>
               <p className="leading-relaxed opacity-90">
-                The memoir ends; the living doesn&apos;t. The Substack picks up where the last
-                vignette leaves off — what happened next, what I got wrong, and what I&apos;m
-                still learning in real time.
+                The memoir ends; the living doesn&apos;t. The Substack is where I keep practicing
+                a fully voiced life in real time: what happened next, what I got wrong, and
+                what I&apos;m still learning to say.
               </p>
               <a
                 href={site.substackUrl}
