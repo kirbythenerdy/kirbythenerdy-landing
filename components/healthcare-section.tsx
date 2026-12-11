@@ -31,13 +31,14 @@ export function HealthcareSection() {
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           <article className="flex flex-col gap-4 rounded-lg border bg-card p-8">
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-accent">
-              Graduate study · Applying
+              Graduate study · Applying online
             </p>
-            <h3 className="font-serif text-3xl">Master&apos;s in Healthcare Informatics</h3>
+            <h3 className="font-serif text-3xl">Master of Public Health</h3>
             <p className="leading-relaxed text-muted-foreground">
-              I&apos;m applying to study how health information is captured, governed, and
-              used — from EHR design and interoperability to privacy and ethics. I want to
-              understand the record well enough to make it more humane.
+              I&apos;m applying to online MPH programs to study health at the scale of
+              communities, not just patients: how data, policy, and ethics shape who gets
+              well — from research equity and informed consent to food access and the
+              conditions people live in.
             </p>
           </article>
 

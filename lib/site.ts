@@ -25,7 +25,7 @@ export const about: Record<
     title: 'I listen for the real need, then explain the way forward clearly.',
     paragraphs: [
       'I’m a customer-focused professional with experience across remote customer support, digital marketing, sales, and hospitality. At SeatGeek, I supported customers in a fast-paced digital environment, handling account questions, de-escalation, and service recovery with professionalism and empathy.',
-      'As a self-employed digital marketer, I managed Google Ads and Meta campaigns for my clients. I used performance data to make recommendations and explained results in plain language matched to each client’s technical comfort. I’m now seeking a remote Customer Success role in healthcare SaaS, where I can combine that client work with my interest in health informatics.',
+      'As a self-employed digital marketer, I managed Google Ads and Meta campaigns for my clients. I used performance data to make recommendations and explained results in plain language matched to each client’s technical comfort. I’m now seeking a remote Customer Success role in healthcare SaaS, where I can combine that client work with my interest in public health.',
     ],
     highlights: [
       { label: 'Remote support & sales', detail: 'Customer Service / Sales Representative, SeatGeek' },
@@ -37,14 +37,14 @@ export const about: Record<
   },
   admissions: {
     eyebrow: 'About me — for admissions',
-    title: 'I study how care gets recorded, and who the record serves.',
+    title: 'I study what makes communities well, and who gets left out of the count.',
     paragraphs: [
-      'I earned my B.A. in English (Writing) with a concentration in creative nonfiction from Northwestern University’s School of Professional Studies in June 2026. I’m applying to a master’s program in healthcare informatics because my writing and my work keep returning to the same question: how do health systems document people, and does that documentation actually help them?',
+      'I earned my B.A. in English (Writing) with a concentration in creative nonfiction from Northwestern University’s School of Professional Studies in June 2026. I’m applying to online Master of Public Health programs because my writing and my work keep returning to the same question: what shapes a community’s health long before anyone reaches a clinic, and who gets counted when we measure it?',
       'I’m writing a memoir in vignettes, with a Substack as its postscript, alongside essays on medical research and bioethics — informed consent, patient data and privacy, equity in research participation, and food access as a determinant of health.',
     ],
     highlights: [
       { label: 'Undergraduate', detail: 'B.A. English (Writing), Northwestern, 2026' },
-      { label: 'Program', detail: 'M.S. in Healthcare Informatics, applying' },
+      { label: 'Program', detail: 'Master of Public Health (online), applying' },
       { label: 'Research interests', detail: 'Bioethics, patient privacy, research equity' },
       { label: 'Long-form writing', detail: 'A memoir in vignettes, in progress' },
       { label: 'Public writing', detail: `${site.substackName} on Substack` },
@@ -55,12 +55,12 @@ export const about: Record<
     eyebrow: 'About me',
     title: 'One person, many threads, one question.',
     paragraphs: [
-      'I’m Kirby — a writer, a soon-to-be notary, a healthcare informatics applicant, and a neighbor with dirt under my fingernails from the community garden.',
+      'I’m Kirby — a writer, a soon-to-be notary, a public health grad school applicant, and a neighbor with dirt under my fingernails from the community garden.',
       'Everything here circles one question: what does it mean to witness someone well? I explore it in memoir, in health data, at the signing table, and in the soil.',
     ],
     highlights: [
       { label: 'Writing', detail: 'A memoir in vignettes and its Substack postscript' },
-      { label: 'Healthcare', detail: 'Informatics study and customer success' },
+      { label: 'Healthcare', detail: 'Public health study and customer success' },
       { label: 'Notary', detail: 'Real estate, refinancing, and medical signings' },
       { label: 'Community', detail: 'An urban farming project' },
     ],
@@ -71,7 +71,7 @@ export const about: Record<
 export const threads = [
   { id: 'writing', label: 'Memoir in vignettes', note: 'In progress' },
   { id: 'writing', label: 'The Substack postscript', note: 'Launching' },
-  { id: 'healthcare', label: 'Healthcare informatics, M.S.', note: 'Applying' },
+  { id: 'healthcare', label: 'Master of Public Health, online', note: 'Applying' },
   { id: 'healthcare', label: 'Customer success, healthcare SaaS', note: 'Open to roles' },
   { id: 'notary', label: 'Notary signings', note: 'Commission pending' },
   { id: 'farm', label: 'Urban farming community', note: 'Ongoing' },
