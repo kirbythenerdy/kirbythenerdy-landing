@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { AutonomePrototype } from '@/components/autonome-prototype'
 import { SectionHeading } from '@/components/section-heading'
 import { site } from '@/lib/site'
 
@@ -35,11 +36,18 @@ export function HealthcareSection() {
             </p>
             <h3 className="font-serif text-3xl">Master of Public Health</h3>
             <p className="leading-relaxed text-muted-foreground">
-              I&apos;m applying to online MPH programs to study health at the scale of
-              communities, not just patients: how data, policy, and ethics shape who gets
-              well — from research equity and informed consent to food access and the
-              conditions people live in.
+              I&apos;m applying to online MPH programs to study neurology patients and
+              long-term care: how people living with chronic neurological conditions and
+              their physicians can track flare-ups together and work toward a shared goal,
+              like managing pain or avoiding triggers.
             </p>
+            <a
+              href="#autonome"
+              className="mt-auto inline-flex w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
+              See the AutonoMe prototype
+              <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
           </article>
 
           <article className="flex flex-col gap-4 rounded-lg border bg-card p-8">
@@ -62,6 +70,8 @@ export function HealthcareSection() {
             </a>
           </article>
         </div>
+
+        <AutonomePrototype />
 
         <div className="mt-12 grid gap-8 border-t pt-10 md:grid-cols-3">
           {strengths.map((item) => (

@@ -6,6 +6,7 @@ export const site = {
   substackUrl: 'https://substack.com/@kirbyljordan',
   linkedinUrl: 'https://www.linkedin.com/in/kirbythenerdy',
   linkedinHandle: 'kirbythenerdy',
+  autonomeFigmaUrl: 'https://www.figma.com/design/INTal9IlqrFRTtohOWKkOR',
 }
 
 export type Audience = 'recruiter' | 'admissions' | 'reader'
@@ -37,14 +38,17 @@ export const about: Record<
   },
   admissions: {
     eyebrow: 'About me — for admissions',
-    title: 'I study what makes communities well, and who gets left out of the count.',
+    title: 'I want patients and physicians working from the same record, toward the same goal.',
     paragraphs: [
-      'I earned my B.A. in English (Writing) with a concentration in creative nonfiction from Northwestern University’s School of Professional Studies in June 2026. I’m applying to online Master of Public Health programs because my writing and my work keep returning to the same question: what shapes a community’s health long before anyone reaches a clinic, and who gets counted when we measure it?',
+      'I earned my B.A. in English (Writing) with a concentration in creative nonfiction from Northwestern University’s School of Professional Studies in June 2026. I’m applying to online Master of Public Health programs to study neurology patients and long-term care: what happens between appointments, when flare-ups go unrecorded and patients and physicians are working from different pictures of the same illness.',
+      'To explore that, I designed AutonoMe, a prototype app in Figma where patients log flare-ups and physicians follow along, so both can work toward a shared goal like pain or trigger management.',
       'I’m writing a memoir in vignettes, with a Substack as its postscript, alongside essays on medical research and bioethics — informed consent, patient data and privacy, equity in research participation, and food access as a determinant of health.',
     ],
     highlights: [
       { label: 'Undergraduate', detail: 'B.A. English (Writing), Northwestern, 2026' },
       { label: 'Program', detail: 'Master of Public Health (online), applying' },
+      { label: 'MPH focus', detail: 'Neurology patients and long-term care' },
+      { label: 'Prototype', detail: 'AutonoMe, a shared flare-up tracker (Figma)' },
       { label: 'Research interests', detail: 'Bioethics, patient privacy, research equity' },
       { label: 'Long-form writing', detail: 'A memoir in vignettes, in progress' },
       { label: 'Public writing', detail: `${site.substackName} on Substack` },
