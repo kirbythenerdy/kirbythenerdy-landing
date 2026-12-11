@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { Dialog } from '@base-ui/react/dialog'
 import { ArrowUpRight, FileDown } from 'lucide-react'
 import { about, audienceAliases, audiences, recruiterAudiences, site, type Audience } from '@/lib/site'
@@ -119,16 +120,26 @@ export function AboutSection() {
             </div>
           </div>
 
-          <dl className="flex flex-col border-t">
-            {content.highlights.map((h) => (
-              <div key={h.label} className="flex flex-col gap-1 border-b py-4">
-                <dt className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
-                  {h.label}
-                </dt>
-                <dd className="font-serif text-xl leading-snug">{h.detail}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="flex flex-col gap-8">
+            <Image
+              src="/images/kirby-headshot.png"
+              alt="Kirby L. Jordan smiling, wearing black cat-eye glasses, pearl earrings, and a black blazer over a magenta top"
+              width={1145}
+              height={1374}
+              sizes="(min-width: 768px) 380px, 100vw"
+              className="aspect-[4/5] w-full max-w-sm rounded-lg border object-cover object-top"
+            />
+            <dl className="flex flex-col border-t">
+              {content.highlights.map((h) => (
+                <div key={h.label} className="flex flex-col gap-1 border-b py-4">
+                  <dt className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
+                    {h.label}
+                  </dt>
+                  <dd className="font-serif text-xl leading-snug">{h.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
 
